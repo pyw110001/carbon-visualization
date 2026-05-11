@@ -1,0 +1,103 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Nunito, ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.scene-bg {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.9) 0 7%, transparent 8%),
+    radial-gradient(circle at 82% 10%, rgba(255, 255, 255, 0.85) 0 6%, transparent 7%),
+    linear-gradient(180deg, #dff8ff 0%, #e7fff3 58%, #d7f6b8 100%);
+}
+
+.cloud {
+  position: absolute;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  animation: float-cloud 8s ease-in-out infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  border-radius: 999px;
+  background: inherit;
+}
+
+.cloud::before {
+  left: 18px;
+  width: 42px;
+  height: 42px;
+}
+
+.cloud::after {
+  right: 18px;
+  width: 54px;
+  height: 54px;
+}
+
+.animation-delay-700 {
+  animation-delay: 700ms;
+}
+
+.animate-sun {
+  animation: sun-pulse 5s ease-in-out infinite;
+}
+
+.animate-leaf-pop {
+  transform-box: fill-box;
+  animation: leaf-pop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes float-cloud {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes leaf-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

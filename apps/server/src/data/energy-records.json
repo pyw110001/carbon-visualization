@@ -1,0 +1,272 @@
+[
+  {
+    "date": "2026-04-13",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 25.77,
+    "savedEnergyKwh": 6.23,
+    "carbonReductionKg": 3.55,
+    "treeEquivalent": 0.2
+  },
+  {
+    "date": "2026-04-14",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 25.72,
+    "savedEnergyKwh": 6.28,
+    "carbonReductionKg": 3.58,
+    "treeEquivalent": 0.2
+  },
+  {
+    "date": "2026-04-15",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 24.56,
+    "savedEnergyKwh": 7.44,
+    "carbonReductionKg": 4.24,
+    "treeEquivalent": 0.2
+  },
+  {
+    "date": "2026-04-16",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 20.45,
+    "savedEnergyKwh": 11.55,
+    "carbonReductionKg": 6.59,
+    "treeEquivalent": 0.4
+  },
+  {
+    "date": "2026-04-17",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 16.76,
+    "savedEnergyKwh": 15.24,
+    "carbonReductionKg": 8.69,
+    "treeEquivalent": 0.5
+  },
+  {
+    "date": "2026-04-18",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 2.8,
+    "savedEnergyKwh": 29.2,
+    "carbonReductionKg": 16.65,
+    "treeEquivalent": 0.9
+  },
+  {
+    "date": "2026-04-19",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 5.82,
+    "savedEnergyKwh": 26.18,
+    "carbonReductionKg": 14.93,
+    "treeEquivalent": 0.8
+  },
+  {
+    "date": "2026-04-20",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 25.81,
+    "savedEnergyKwh": 6.19,
+    "carbonReductionKg": 3.53,
+    "treeEquivalent": 0.2
+  },
+  {
+    "date": "2026-04-21",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 21.62,
+    "savedEnergyKwh": 10.38,
+    "carbonReductionKg": 5.92,
+    "treeEquivalent": 0.3
+  },
+  {
+    "date": "2026-04-22",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 23.04,
+    "savedEnergyKwh": 8.96,
+    "carbonReductionKg": 5.11,
+    "treeEquivalent": 0.3
+  },
+  {
+    "date": "2026-04-23",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 24.49,
+    "savedEnergyKwh": 7.51,
+    "carbonReductionKg": 4.28,
+    "treeEquivalent": 0.2
+  },
+  {
+    "date": "2026-04-24",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 17.48,
+    "savedEnergyKwh": 14.52,
+    "carbonReductionKg": 8.28,
+    "treeEquivalent": 0.5
+  },
+  {
+    "date": "2026-04-25",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 1.15,
+    "savedEnergyKwh": 30.85,
+    "carbonReductionKg": 17.6,
+    "treeEquivalent": 1
+  },
+  {
+    "date": "2026-04-26",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 2.8,
+    "savedEnergyKwh": 29.2,
+    "carbonReductionKg": 16.65,
+    "treeEquivalent": 0.9
+  },
+  {
+    "date": "2026-04-27",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 23.13,
+    "savedEnergyKwh": 8.87,
+    "carbonReductionKg": 5.06,
+    "treeEquivalent": 0.3
+  },
+  {
+    "date": "2026-04-28",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 18.65,
+    "savedEnergyKwh": 13.35,
+    "carbonReductionKg": 7.61,
+    "treeEquivalent": 0.4
+  },
+  {
+    "date": "2026-04-29",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 23.58,
+    "savedEnergyKwh": 8.42,
+    "carbonReductionKg": 4.8,
+    "treeEquivalent": 0.3
+  },
+  {
+    "date": "2026-04-30",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 23.21,
+    "savedEnergyKwh": 8.79,
+    "carbonReductionKg": 5.01,
+    "treeEquivalent": 0.3
+  },
+  {
+    "date": "2026-05-01",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 15.93,
+    "savedEnergyKwh": 16.07,
+    "carbonReductionKg": 9.16,
+    "treeEquivalent": 0.5
+  },
+  {
+    "date": "2026-05-02",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 5.69,
+    "savedEnergyKwh": 26.31,
+    "carbonReductionKg": 15,
+    "treeEquivalent": 0.8
+  },
+  {
+    "date": "2026-05-03",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 5.77,
+    "savedEnergyKwh": 26.23,
+    "carbonReductionKg": 14.96,
+    "treeEquivalent": 0.8
+  },
+  {
+    "date": "2026-05-04",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 24.69,
+    "savedEnergyKwh": 7.31,
+    "carbonReductionKg": 4.17,
+    "treeEquivalent": 0.2
+  },
+  {
+    "date": "2026-05-05",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 21.32,
+    "savedEnergyKwh": 10.68,
+    "carbonReductionKg": 6.09,
+    "treeEquivalent": 0.3
+  },
+  {
+    "date": "2026-05-06",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 25.6,
+    "savedEnergyKwh": 6.4,
+    "carbonReductionKg": 3.65,
+    "treeEquivalent": 0.2
+  },
+  {
+    "date": "2026-05-07",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 22.89,
+    "savedEnergyKwh": 9.11,
+    "carbonReductionKg": 5.2,
+    "treeEquivalent": 0.3
+  },
+  {
+    "date": "2026-05-08",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 14.9,
+    "savedEnergyKwh": 17.1,
+    "carbonReductionKg": 9.75,
+    "treeEquivalent": 0.5
+  },
+  {
+    "date": "2026-05-09",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 6.79,
+    "savedEnergyKwh": 25.21,
+    "carbonReductionKg": 14.38,
+    "treeEquivalent": 0.8
+  },
+  {
+    "date": "2026-05-10",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 6.19,
+    "savedEnergyKwh": 25.81,
+    "carbonReductionKg": 14.72,
+    "treeEquivalent": 0.8
+  },
+  {
+    "date": "2026-05-11",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 24.85,
+    "savedEnergyKwh": 7.15,
+    "carbonReductionKg": 4.08,
+    "treeEquivalent": 0.2
+  },
+  {
+    "date": "2026-05-12",
+    "baselineHours": 8,
+    "baselineEnergyKwh": 32,
+    "actualEnergyKwh": 14.42,
+    "savedEnergyKwh": 17.58,
+    "carbonReductionKg": 10.02,
+    "treeEquivalent": 0.6
+  }
+]

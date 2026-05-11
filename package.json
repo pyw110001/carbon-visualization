@@ -1,0 +1,21 @@
+{
+  "name": "carbon-visualization",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @carbon-visualization/shared && concurrently -n server,web -c green,cyan \"npm run dev:server\" \"npm run dev:web\"",
+    "dev:web": "npm run dev -w @carbon-visualization/web",
+    "dev:server": "npm run dev -w @carbon-visualization/server",
+    "dev:remotion": "npm run dev -w @carbon-visualization/remotion",
+    "build": "npm run build -w @carbon-visualization/shared && npm run build -w @carbon-visualization/server && npm run build -w @carbon-visualization/web && npm run build -w @carbon-visualization/remotion",
+    "typecheck": "npm run typecheck -w @carbon-visualization/shared && npm run typecheck -w @carbon-visualization/server && npm run typecheck -w @carbon-visualization/web && npm run typecheck -w @carbon-visualization/remotion"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

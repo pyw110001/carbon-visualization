@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.DS_Store
+*.local
+*.tsbuildinfo
+logs
+screenshots
+apps/server/dist
+apps/web/dist
+apps/remotion/dist
