@@ -21,7 +21,9 @@ export const regenerateRecords = async (config?: EnergyConfig) => {
 
 const ensureRecords = async () => {
   const records = await loadRecords();
-  if (records.length > 0) return records;
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const latestRecord = records.at(-1);
+  if (records.length > 0 && latestRecord?.date === todayKey) return records;
   return regenerateRecords();
 };
 

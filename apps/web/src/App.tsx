@@ -5,6 +5,8 @@ import { CarbonTree } from "./components/CarbonTree";
 import { MetricCard } from "./components/MetricCard";
 import { SummaryCard } from "./components/SummaryCard";
 
+type Language = "en" | "zh";
+
 const emptyMetric = {
   actualEnergyKwh: 0,
   savedEnergyKwh: 0,
@@ -19,24 +21,117 @@ const emptySummary: EnergySummary = {
   total: emptyMetric,
 };
 
+const copy = {
+  en: {
+    title: "Today's Carbon Saving",
+    savedEnergy: "Saved Energy",
+    carbonReduced: "Carbon Reduced",
+    treesGrown: "Trees Grown",
+    treeUnit: "trees",
+    treeLabel: "Carbon Tree",
+    messageLabel: "Message",
+    message: "Today, our saved energy helped the carbon tree grow new leaves.",
+    dataSource: "Data Source",
+    baseline: "Baseline",
+    latestDay: "Latest day",
+    regenerate: "Regenerate",
+    language: "中文",
+    loading: "Loading fresh leaves...",
+    summaries: ["Today", "Week", "Month", "Total"],
+  },
+  zh: {
+    title: "今日低碳成果",
+    savedEnergy: "节电量",
+    carbonReduced: "减少碳排放",
+    treesGrown: "相当于种树",
+    treeUnit: "棵",
+    treeLabel: "低碳树",
+    messageLabel: "消息",
+    message: "今天，我们节省的电量让低碳树长出了新的叶子。",
+    dataSource: "数据来源",
+    baseline: "基准",
+    latestDay: "最新日期",
+    regenerate: "重新生成",
+    language: "EN",
+    loading: "正在长出新叶...",
+    summaries: ["今天", "本周", "本月", "累计"],
+  },
+} satisfies Record<Language, Record<string, string | string[]>>;
+
 const SparkIcon = () => (
-  <svg viewBox="0 0 24 24" className="h-7 w-7 text-amber-800" fill="none" stroke="currentColor" strokeWidth="2.5">
-    <path d="M13 2 5 14h6l-1 8 8-12h-6l1-8Z" />
+  <svg viewBox="0 0 48 48" className="h-14 w-14" fill="none">
+    <path d="M28 4 10 28h13l-3 16 18-25H25L28 4Z" fill="#ffd643" stroke="#fff6a2" strokeWidth="3" />
+    <path d="M14 36c7-2 11-5 14-11" stroke="#3c8f20" strokeWidth="4" strokeLinecap="round" />
   </svg>
 );
 
 const CloudIcon = () => (
-  <svg viewBox="0 0 24 24" className="h-7 w-7 text-sky-800" fill="none" stroke="currentColor" strokeWidth="2.5">
-    <path d="M17.5 19H8a5 5 0 1 1 1.1-9.9A6.5 6.5 0 0 1 21 12.7 3.5 3.5 0 0 1 17.5 19Z" />
+  <svg viewBox="0 0 54 54" className="h-14 w-14" fill="none">
+    <path
+      d="M37 38H17a10 10 0 1 1 2.4-19.7A13 13 0 0 1 44 25.8 6.2 6.2 0 0 1 37 38Z"
+      fill="#35baf3"
+      stroke="#e8fbff"
+      strokeWidth="3"
+    />
+    <text x="10" y="34" fill="white" fontSize="15" fontWeight="900">
+      CO2
+    </text>
+    <path d="M35 40c4-3 7-5 12-5-1 5-4 8-9 9" fill="#6fce35" />
   </svg>
 );
 
-const LeafIcon = () => (
-  <svg viewBox="0 0 24 24" className="h-7 w-7 text-emerald-900" fill="none" stroke="currentColor" strokeWidth="2.5">
-    <path d="M21 3C12 3 5 9 5 18c0 2 1 3 3 3 9 0 13-9 13-18Z" />
-    <path d="M5 21c4-7 8-10 16-18" />
+const TreeIcon = () => (
+  <svg viewBox="0 0 54 54" className="h-14 w-14" fill="none">
+    <circle cx="27" cy="22" r="14" fill="#52b934" />
+    <circle cx="17" cy="27" r="10" fill="#6ad047" />
+    <circle cx="36" cy="27" r="10" fill="#389c2d" />
+    <path d="M27 29v16" stroke="#8b4b20" strokeWidth="6" strokeLinecap="round" />
+    <path d="M18 45h20" stroke="#2d7c24" strokeWidth="5" strokeLinecap="round" />
   </svg>
 );
+
+const SunIcon = () => (
+  <svg viewBox="0 0 48 48" className="h-9 w-9" fill="none">
+    <circle cx="24" cy="24" r="14" fill="#ffd244" />
+    <circle cx="19" cy="22" r="1.8" fill="#8a5200" />
+    <circle cx="29" cy="22" r="1.8" fill="#8a5200" />
+    <path d="M20 29q4 4 8 0" stroke="#8a5200" strokeWidth="2.5" strokeLinecap="round" />
+  </svg>
+);
+
+const CalendarIcon = () => (
+  <svg viewBox="0 0 48 48" className="h-9 w-9" fill="none">
+    <rect x="9" y="12" width="30" height="28" rx="5" fill="white" opacity="0.96" />
+    <path d="M9 19h30" stroke="currentColor" strokeWidth="4" />
+    <path d="M17 8v8M31 8v8" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+    <path
+      d="M17 26h3M24 26h3M31 26h3M17 33h3M24 33h3M31 33h3"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const TrophyIcon = () => (
+  <svg viewBox="0 0 48 48" className="h-9 w-9" fill="none">
+    <path d="M16 10h16v10c0 7-4 12-8 12s-8-5-8-12V10Z" fill="white" />
+    <path
+      d="M16 15H8c0 7 3 11 9 12M32 15h8c0 7-3 11-9 12M24 32v7M17 40h14"
+      stroke="white"
+      strokeWidth="4"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const getInitialLanguage = (): Language => {
+  if (typeof window === "undefined") return "en";
+  const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+  if (requestedLanguage === "zh") return "zh";
+  if (requestedLanguage === "en") return "en";
+  return window.localStorage.getItem("carbon-language") === "zh" ? "zh" : "en";
+};
 
 export const App = () => {
   const [summary, setSummary] = useState<EnergySummary>(emptySummary);
@@ -44,6 +139,10 @@ export const App = () => {
   const [config, setConfig] = useState<EnergyConfig | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [language, setLanguage] = useState<Language>(getInitialLanguage);
+
+  const text = copy[language];
+  const summaryLabels = text.summaries as string[];
 
   const loadData = async () => {
     try {
@@ -69,103 +168,142 @@ export const App = () => {
     return () => window.clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    window.localStorage.setItem("carbon-language", language);
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+  }, [language]);
+
   const handleSimulate = async () => {
     setIsLoading(true);
     await simulateEnergy();
     await loadData();
   };
 
-  const today = summary.today;
   const latestDate = daily.at(-1)?.date ?? "--";
+  const today = summary.today;
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#dff8ff] text-emerald-950">
-      <div className="scene-bg min-h-screen px-5 py-4 md:px-10">
-        <header className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-          <div>
-            <h1 className="text-4xl font-black leading-none md:text-5xl">今日低碳成果</h1>
-            <p className="mt-1 text-2xl font-extrabold text-teal-700">Today's Carbon Saving</p>
+    <main className="carbon-screen">
+      <div className="sky-layer" />
+      <div className="cloud cloud-a" />
+      <div className="cloud cloud-b" />
+      <div className="cloud cloud-c" />
+      <div className="sun-character" aria-hidden="true">
+        <span className="sun-ray ray-1" />
+        <span className="sun-ray ray-2" />
+        <span className="sun-ray ray-3" />
+        <span className="sun-ray ray-4" />
+        <span className="sun-eye sun-eye-left" />
+        <span className="sun-eye sun-eye-right" />
+        <span className="sun-smile" />
+      </div>
+      <div className="city city-left" />
+      <div className="city city-right" />
+      <div className="hill hill-back" />
+      <div className="hill hill-front" />
+      <div className="grass-strip" />
+
+      <section className="relative z-10 grid h-screen grid-rows-[auto_1fr_auto] gap-3 px-[4vw] py-[2.4vh]">
+        <header className="flex items-start justify-between gap-4">
+          <h1 className="title-3d">
+            <span className="title-leaf" />
+            {text.title}
+            <span className="title-leaf" />
+          </h1>
+          <div className="header-actions">
+            <button
+              className="language-toggle"
+              aria-label="Switch language"
+              onClick={() => setLanguage((current) => (current === "en" ? "zh" : "en"))}
+            >
+              {text.language}
+            </button>
+            <button className="regenerate-button" onClick={() => void handleSimulate()}>
+              <span className="refresh-mark" aria-hidden="true" />
+              {text.regenerate}
+            </button>
           </div>
-          <button
-            className="rounded-lg bg-emerald-700 px-5 py-3 text-sm font-black text-white shadow-soft transition hover:bg-emerald-800"
-            onClick={() => void handleSimulate()}
-          >
-            Regenerate
-          </button>
         </header>
 
         {error ? (
-          <section className="mx-auto mt-10 max-w-3xl rounded-lg bg-white p-8 text-center text-xl font-black text-red-600">
-            {error}
-          </section>
+          <div className="grid place-items-center">
+            <section className="neo-card max-w-3xl p-8 text-center text-2xl font-black text-red-600">{error}</section>
+          </div>
         ) : (
-          <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-5 pt-4 lg:grid-cols-[1fr_1.1fr_1fr]">
-            <div className="space-y-4">
+          <section className="main-stage">
+            <div className="left-metrics">
               <MetricCard
-                titleZh="今日节电"
-                titleEn="Saved Energy"
+                title={text.savedEnergy as string}
                 value={today.savedEnergyKwh}
                 decimals={2}
                 unit="kWh"
                 icon={<SparkIcon />}
-                accent="bg-amber-200"
+                tone="green"
               />
               <MetricCard
-                titleZh="减少碳排放"
-                titleEn="Carbon Reduced"
+                title={text.carbonReduced as string}
                 value={today.carbonReductionKg}
                 decimals={2}
                 unit="kg CO2"
                 icon={<CloudIcon />}
-                accent="bg-sky-200"
+                tone="blue"
               />
             </div>
 
-            <div className="rounded-lg bg-white/45 p-3 ring-1 ring-white/70">
-              <CarbonTree treeEquivalent={today.treeEquivalent} carbonReductionKg={today.carbonReductionKg} />
-              <p className="mx-auto max-w-xl text-center text-lg font-black leading-snug text-emerald-950">
-                今天，我们节省的电量让低碳树长出了新的叶子。
-              </p>
-              <p className="mx-auto mt-1 max-w-xl text-center text-sm font-bold text-teal-700">
-                Today, our saved energy helped the carbon tree grow new leaves.
-              </p>
+            <div className="tree-zone">
+              <CarbonTree
+                treeEquivalent={today.treeEquivalent}
+                carbonReductionKg={today.carbonReductionKg}
+                label={text.treeLabel as string}
+              />
             </div>
 
-            <div className="space-y-4">
+            <div className="right-panel">
               <MetricCard
-                titleZh="相当于种树"
-                titleEn="Trees Grown"
+                title={text.treesGrown as string}
                 value={today.treeEquivalent}
                 decimals={1}
-                unit="棵"
-                icon={<LeafIcon />}
-                accent="bg-lime-200"
+                unit={text.treeUnit as string}
+                icon={<TreeIcon />}
+                tone="lime"
               />
-              <div className="rounded-lg bg-white/80 p-4 shadow-soft ring-1 ring-white/80">
-                <p className="text-lg font-black">Data Source</p>
-                <p className="text-3xl font-black text-emerald-800">{config?.dataSource ?? "mock"}</p>
-                <p className="mt-2 text-sm font-bold text-teal-700">Latest day: {latestDate}</p>
-                <p className="text-sm font-bold text-teal-700">
-                  Baseline: {config?.fullLoadPowerKw ?? 4} kW x {config?.baselineHoursPerDay ?? 8} h
+
+              <article className="neo-card message-card">
+                <div className="leaf-corner" />
+                <p className="message-label">{text.messageLabel}</p>
+                <div className="message-rule">
+                  <span />
+                  <strong className="heart-mark" aria-hidden="true" />
+                  <span />
+                </div>
+                <p className="message-text">{text.message}</p>
+              </article>
+
+              <article className="neo-card source-card">
+                <div className="leaf-corner leaf-corner-small" />
+                <p>
+                  <strong>{text.dataSource}:</strong> {config?.dataSource ?? "mock"}
                 </p>
-              </div>
+                <span>
+                  {text.baseline}: {config?.fullLoadPowerKw ?? 4} kW x {config?.baselineHoursPerDay ?? 8} h
+                </span>
+                <span>
+                  {text.latestDay}: {latestDate}
+                </span>
+              </article>
             </div>
           </section>
         )}
 
-        <section className="mx-auto mt-4 grid max-w-7xl grid-cols-1 gap-3 md:grid-cols-4">
-          <SummaryCard label="Today" subLabel="今日" metric={summary.today} />
-          <SummaryCard label="Week" subLabel="本周" metric={summary.week} />
-          <SummaryCard label="Month" subLabel="本月" metric={summary.month} />
-          <SummaryCard label="Total" subLabel="累计" metric={summary.total} />
+        <section className="summary-row">
+          <SummaryCard label={summaryLabels[0]} metric={summary.today} icon={<SunIcon />} tone="today" treeUnit={text.treeUnit as string} />
+          <SummaryCard label={summaryLabels[1]} metric={summary.week} icon={<CalendarIcon />} tone="week" treeUnit={text.treeUnit as string} />
+          <SummaryCard label={summaryLabels[2]} metric={summary.month} icon={<CalendarIcon />} tone="month" treeUnit={text.treeUnit as string} />
+          <SummaryCard label={summaryLabels[3]} metric={summary.total} icon={<TrophyIcon />} tone="total" treeUnit={text.treeUnit as string} />
         </section>
+      </section>
 
-        {isLoading ? (
-          <div className="fixed bottom-5 right-5 rounded-lg bg-white/90 px-4 py-2 text-sm font-black text-teal-800 shadow-soft">
-            Loading fresh leaves...
-          </div>
-        ) : null}
-      </div>
+      {isLoading ? <div className="loading-pill">{text.loading}</div> : null}
     </main>
   );
 };
